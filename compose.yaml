@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: infra/servers/Dockerfile.1
+    ports:
+      - "8000:8000"
+    environment:
+      APP_VERSION: "0.4.0"
