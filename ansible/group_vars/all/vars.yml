@@ -1,3 +1,5 @@
 db_name: notes
 db_user: notes
 db_password: lab-only
+database_url: "postgresql://{{ db_user }}:{{ db_password }}@db:5432/{{ db_name }}"
+app_repo: https://github.com/filip3335/devops-labs-fn361223005.git
