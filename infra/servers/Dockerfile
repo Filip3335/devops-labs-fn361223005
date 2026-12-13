@@ -14,3 +14,6 @@ RUN printf '[Unit]\nBefore=ssh.service\n[Service]\nType=oneshot\nExecStart=/bin/
  && systemctl enable lab-keys.service
 STOPSIGNAL SIGRTMIN+3
 CMD ["/lib/systemd/systemd"]
+git switch main && git pull && git switch -c trivy-test
+sed -i 's/severity: CRITICAL/severity: CRITICAL,HIGH/' .github/workflows/ci.yml
+git commit -am "Scan slim" && git push -u origin trivy-test
