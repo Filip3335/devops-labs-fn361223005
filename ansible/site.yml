@@ -97,3 +97,29 @@
         name: notes
         state: restarted
 
+- name: Load balancer
+  hosts: lb
+  become: true
+  tasks:
+    - name: nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: nginx site
+      ansible.builtin.template:
+        src: templates/nginx.conf.j2
+        dest: /etc/nginx/sites-available/default
+      notify: Reload nginx
+
+    - name: nginx is running
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Reload nginx
+      ansible.builtin.service:
+        name: nginx
+        state: reloaded
